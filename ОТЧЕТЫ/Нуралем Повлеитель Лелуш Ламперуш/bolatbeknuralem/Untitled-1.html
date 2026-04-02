@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Online Кеңес</title>
+<link rel="stylesheet" href="body {.css">
+</head>
+<body>
+
+<header>
+    <h1>Online Кеңес</h1>
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#contact">Контакты</a>
+        <a href="#" onclick="openLogin()">Вход</a>
+        <a href="#" onclick="toggleLang()">🌐</a>
+    </nav>
+</header>
+
+<div class="langs" id="langs">
+    <p onclick="setLang('ru')">Русский</p>
+    <p onclick="setLang('en')">English</p>
+    <p onclick="setLang('kz')">Қазақша</p>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <video autoplay muted loop class="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h2 id="title">Онлайн консультации</h2>
+        <p>Психология и финансы</p>
+    </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services">
+    <h2>Наши услуги</h2>
+    <div class="services">
+        <div class="card">Психология</div>
+        <div class="card">Финансы</div>
+        <div class="card">Коучинг</div>
+    </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section id="calc">
+    <h2>Калькулятор</h2>
+    <input type="number" id="a">
+    <input type="number" id="b">
+    <button onclick="add()">Сложить</button>
+    <p id="result"></p>
+</section>
+
+<!-- ФОРМА -->
+<section id="contact">
+    <h2>Контакты</h2>
+    <form onsubmit="return validateForm()">
+        <input type="email" id="email" placeholder="Email"><br>
+        <input type="text" id="phone" placeholder="Телефон"><br>
+        <button type="submit">Отправить</button>
+    </form>
+</section>
+
+<!-- LOGIN (встроен) -->
+<div id="loginBox">
+    <h2 id="loginTitle">Вход</h2>
+    <input type="text" id="username" placeholder="Логин"><br>
+    <input type="password" id="password" placeholder="Пароль"><br>
+    <button onclick="login()">Войти</button>
+    <p onclick="toggleForm()" id="switchText">Регистрация</p>
+</div>
+
+<footer>
+    <p>© 2026 Online Кеңес</p>
+</footer>
+
+<script src="nuralemkrut.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Вход</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.card {
+    background: white;
+    color: black;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.switch {
+    color: blue;
+    cursor: pointer;
+}
+
+/* ЯЗЫК */
+.language {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.langs {
+    display: none;
+    background: white;
+    color: black;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.langs p {
+    cursor: pointer;
+    margin: 5px 0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="language">
+    <button onclick="toggleLang()">🌐</button>
+    <div id="langs" class="langs">
+        <p onclick="setLang('ru')">Русский</p>
+        <p onclick="setLang('en')">English</p>
+        <p onclick="setLang('kz')">Қазақша</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2 id="title">Вход</h2>
+
+    <input type="text" id="username" placeholder="Логин">
+    <input type="password" id="password" placeholder="Пароль">
+
+    <button onclick="login()">Войти</button>
+
+    <p onclick="toggleForm()" class="switch" id="switchText">
+        Нет аккаунта? Зарегистрироваться
+    </p>
+</div>
+
+<script>
+let isLogin = true;
+
+// ПЕРЕКЛЮЧЕНИЕ ФОРМЫ
+function toggleForm() {
+    isLogin = !isLogin;
+
+    document.getElementById("title").innerText = isLogin ? "Вход" : "Регистрация";
+    document.getElementById("switchText").innerText =
+        isLogin ? "Нет аккаунта? Зарегистрироваться" : "Уже есть аккаунт? Войти";
+}
+
+// ЛОГИН / РЕГИСТРАЦИЯ
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (!user || !pass) {
+        alert("Заполните поля!");
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+
+    if (isLogin) {
+        if (users[user] === pass) {
+            alert("Успешный вход!");
+            window.location.href = "index.html";
+        } else {
+            alert("Неверный логин или пароль");
+        }
+    } else {
+        if (users[user]) {
+            alert("Пользователь уже есть!");
+        } else {
+            users[user] = pass;
+            localStorage.setItem("users", JSON.stringify(users));
+            alert("Регистрация успешна!");
+        }
+    }
+}
+
+// ЯЗЫК
+function toggleLang() {
+    let el = document.getElementById("langs");
+    el.style.display = el.style.display === "block" ? "none" : "block";
+}
+
+function setLang(lang) {
+    let title = document.getElementById("title");
+    let switchText = document.getElementById("switchText");
+
+    if (lang === "ru") {
+        title.innerText = "Вход";
+        switchText.innerText = "Нет аккаунта? Зарегистрироваться";
+    }
+
+    if (lang === "en") {
+        title.innerText = "Login";
+        switchText.innerText = "No account? Register";
+    }
+
+    if (lang === "kz") {
+        title.innerText = "Кіру";
+        switchText.innerText = "Тіркелу";
+    }
+}
+</script>
+
+</body>
+</html>

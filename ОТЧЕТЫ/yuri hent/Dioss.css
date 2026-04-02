@@ -1,0 +1,111 @@
+body {
+    font-family: Arial, sans-serif;
+
+    background-image: url("ff.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    margin: 0;
+    font-family: Arial;
+    background-image: url("ff.webp");
+    background-size: cover;
+    background-position: center;
+}
+
+.card {
+    width: 300px;
+    margin: 150px auto;
+    padding: 20px;
+    background: white;
+    text-align: center;
+    border-radius: 10px;
+}
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    top: 0;
+    left: -100%;
+    transition: 0.6s;
+}
+
+.card:hover::before {
+    left: 100%;
+    
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.card {
+    animation: float 2s ease-in-out infinite;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    width: 200px;
+    cursor: pointer;
+    
+}
+
+
+.btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    color: white;
+    background: transparent;
+    border: 2px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Курсор апарғанда */
+.btn:hover {
+    background: rgba(255,255,255,0.2);
+    text-shadow: 0 0 10px white,
+                 0 0 20px white,
+                 0 0 30px white;
+}
+
+
+.card {
+    width: 350px;
+    background-color: #fdfdfd80;
+    margin: 100px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+h1 {
+    color: #410020;
+}
+
+.info {
+    color: gray;
+    font-style: italic;
+}
+button {
+    background-color: #3f51b5;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2c387e;
+}

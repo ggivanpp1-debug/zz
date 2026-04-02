@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Кеңес</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Online Кеңес беру</h1>
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#about">Біз туралы</a>
+        <a href="#services">Қызметтер</a>
+        <a href="#contact">Байланыс</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="home">
+    <h2>Қош келдіңіз!</h2>
+    <p>Біз қаржы және психология бойынша онлайн кеңес береміз.</p>
+    <img src="img/consult.jpg" alt="Кеңес беру" width="300">
+</section>
+
+<section id="about">
+    <h2>Біз туралы</h2>
+    <p>Біздің мамандар сізге кез келген мәселені шешуге көмектеседі.</p>
+</section>
+
+<section id="services">
+    <h2>Қызметтер</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Қызмет</th>
+                <th>Бағасы</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Психологиялық кеңес</td>
+                <td>5000₸</td>
+            </tr>
+            <tr>
+                <td>Қаржылық кеңес</td>
+                <td>7000₸</td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+
+<section>
+    <h2>Видео</h2>
+    <video controls width="300" poster="img/poster.jpg">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <h2>Аудио</h2>
+    <audio controls>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+</section>
+
+<section id="contact">
+    <h2>Байланыс</h2>
+    <form onsubmit="return validateForm()">
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="phone" placeholder="Телефон">
+        <button type="submit">Жіберу</button>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Online Кеңес</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
